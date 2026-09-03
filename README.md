@@ -1,2 +1,30 @@
-# covid-19-ODE-model-
-Deterministic within-host ODE model of SARS-CoV-2 dynamics, adaptive CD8+ T-cell immunity, and IL-6-mediated Cytokine Release Syndrome (CRS), calibrated against clinical viral load data from Wölfel et al. (2020)
+# Within-Host Mathematical Modeling of SARS-CoV-2 Dynamics and Cytokine Release Syndrome
+
+This repository contains the Python implementation and simulation suite for an extended within-host ordinary differential equation (ODE) model of SARS-CoV-2 pathophysiology[cite: 1]. The model bridges viral replication kinetics with innate and adaptive immune responses to capture the non-linear tipping point between mild infection and severe Acute Respiratory Distress Syndrome (ARDS)[cite: 1].
+
+## Overview
+
+Unlike standard target-cell-limited models, this framework explicitly models:
+* **7-Compartment ODE System**: Tracks uninfected epithelial target cells ($T$), eclipse-phase exposed cells ($E$), actively infected cells ($I$), free virions ($V$), activated resident macrophages ($M$), pro-inflammatory cytokines ($C$), and antigen-specific CD8+ T-cells ($Z$)[cite: 1].
+* **Cytokine Release Syndrome (CRS)**: Utilizes a Hill function to formalize autocrine/paracrine macrophage activation and positive cytokine feedback, driving hyperinflammatory threshold transitions[cite: 1].
+* **Adaptive Immune Clearance**: Captures antigen-driven CD8+ T-cell clonal expansion via Michaelis-Menten dynamics[cite: 1].
+* **Bystander Tissue Damage**: Quantifies cytokine-mediated alveolar destruction ($\kappa_T T C$) representing the progression to ARDS[cite: 1].
+
+## Key Results & Capabilities
+
+* **Clinical Data Calibration**: Non-linear least squares optimization (`scipy.optimize.least_squares`) calibrated against longitudinal sputum viral load data (Wölfel et al., 2020) across multiple patients (Patients A, B, and C)[cite: 1].
+* **Mild vs. Severe Phenotypes**: Numerical simulations capturing:
+  * *Mild Case*: Rapid T-cell expansion, sub-threshold cytokine levels ($C < 500$), and transient tissue integrity reduction (~55%) followed by regeneration.
+  * *Severe Case*: Blunted T-cell activation, viral persistence, and an explosive cytokine surge (~3,700 units) exceeding the critical activation threshold ($K_C = 500$), leading to complete tissue collapse.
+* **Parametric Sensitivity Analysis**: Quantifies the shift in peak cytokine concentration ($C_{\text{max}}$) across variations of the feedback gain parameter ($\phi_C$).
+
+## Requirements
+
+* Python 3.8+
+* `numpy`
+* `scipy`
+* `matplotlib`
+
+
+pip install -r requirements.txt
+python covid_simulation.py
